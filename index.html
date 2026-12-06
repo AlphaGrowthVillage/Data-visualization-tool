@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bucks2Bar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* All buttons (including tabs) use a pink background */
+    .btn {
+      --bs-btn-bg: #ff69b4;
+      --bs-btn-border-color: #ff69b4;
+      --bs-btn-color: #000;
+      --bs-btn-hover-bg: #ff4fa3;
+      --bs-btn-hover-border-color: #ff4fa3;
+      --bs-btn-hover-color: #000;
+      --bs-btn-active-bg: #ff3d9a;
+      --bs-btn-active-border-color: #ff3d9a;
+      --bs-btn-active-color: #000;
+    }
+    .nav-tabs .nav-link { background-color: #ffb6d9; color: #000; }
+    .nav-tabs .nav-link:hover { background-color: #ff9ccd; color: #000; }
+    .nav-tabs .nav-link.active { background-color: #ff69b4; color: #000; }
+  </style>
+</head>
+<body class="bg-body-tertiary">
+  <main class="container py-4" style="max-width: 960px;">
+    <h1 class="h3 mb-1">Bucks2Bar</h1>
+    <p class="text-secondary">Enter your monthly income and expenses (USD), then view them as a bar chart.</p>
+
+    <form id="usernameForm" class="mb-4" novalidate>
+      <label for="username" class="form-label">Username</label>
+      <input type="text" id="username" class="form-control" autocomplete="username" aria-label="Username"
+             aria-describedby="usernameHelp usernameFeedback" style="max-width: 360px;">
+      <div id="usernameHelp" class="form-text">At least 5 characters, with an uppercase letter, a number and a special character.</div>
+      <div id="usernameFeedback" class="invalid-feedback"></div>
+      <div id="usernameSuccess" class="text-success small mt-1 d-none" role="status"></div>
+      <button type="submit" class="btn mt-2">Submit</button>
+    </form>
+
+    <ul class="nav nav-tabs" id="mainTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="data-tab" data-bs-toggle="tab" data-bs-target="#data-pane"
+                type="button" role="tab" aria-controls="data-pane" aria-selected="true">Data</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="chart-tab" data-bs-toggle="tab" data-bs-target="#chart-pane"
+                type="button" role="tab" aria-controls="chart-pane" aria-selected="false">Chart</button>
+      </li>
+    </ul>
+
+    <div class="tab-content bg-white border border-top-0 rounded-bottom p-3">
+      <div class="tab-pane fade show active" id="data-pane" role="tabpanel" aria-labelledby="data-tab" tabindex="0">
+        <div class="mb-3">
+          <input type="file" id="fileInput" class="d-none" accept=".csv,.xlsx,.xls,.pdf">
+          <button type="button" class="btn" id="uploadBtn">Upload file (CSV, Excel, PDF)</button>
+          <div class="form-text">Expected columns: Month, Income, Expenses. Months can be full names or 3-letter abbreviations.</div>
+          <div id="uploadStatus" class="alert d-none mt-2 mb-0 py-2" role="status"></div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-3">
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Income</th>
+                <th scope="col">Expenses</th>
+              </tr>
+            </thead>
+            <tbody id="dataRows"></tbody>
+            <tfoot>
+              <tr class="fw-semibold">
+                <td>Total</td>
+                <td id="totalIncome">$0.00</td>
+                <td id="totalExpense">$0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn" id="viewChartBtn">View chart</button>
+          <button type="button" class="btn" id="clearBtn">Clear all</button>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="chart-pane" role="tabpanel" aria-labelledby="chart-tab" tabindex="0">
+              <div class="mb-3">
+                <button type="button" class="btn" id="downloadBtn">Download chart (PNG)</button>
+              </div>
+        <div id="chartEmpty" class="alert alert-info d-none mb-0">
+          No data yet. Enter income and expense values in the Data tab.
+        </div>
+        <div style="position: relative; height: 420px;">
+          <canvas id="barChart" aria-label="Monthly income and expenses bar chart" role="img"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
